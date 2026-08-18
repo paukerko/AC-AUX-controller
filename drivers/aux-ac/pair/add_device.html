@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <script type="text/javascript" src="/homey.js" data-origin="pair"></script>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+      button {
+        padding: 10px 15px;
+        background: #000;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-group">
+      <label for="ip">IP adresa klimatizácie (LAN):</label>
+      <input type="text" id="ip" placeholder="napr. 192.168.1.50" />
+    </div>
+    <button id="save" class="button">Pridať zariadenie</button>
+
+    <script type="text/javascript">
+      Homey.ready();
+      Homey.setTitle("Pridať AUX Klimatizáciu");
+
+      document.getElementById("save").addEventListener("click", function () {
+        const ip = document.getElementById("ip").value.trim();
+        if (!ip) {
+          Homey.alert("Zadaj IP adresu klimatizácie");
+          return;
+        }
+
+        Homey.createDevice(
+          {
+            name: "AUX Klimatizácia",
+            data: {
+              id: "aux-ac-" + Date.now(),
+            },
+            settings: {
+              ip: ip,
+            },
+          },
+          function (err) {
+            if (err) {
+              Homey.alert(err.message || err);
+              return;
+            }
+            Homey.done();
+          },
+        );
+      });
+    </script>
+  </body>
+</html>

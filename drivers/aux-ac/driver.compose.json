@@ -1,0 +1,17 @@
+{
+  "name": {
+    "en": "AUX Q-Smart Plus"
+  },
+  "class": "thermostat",
+  "capabilities": [
+    "onoff",
+    "target_temperature",
+    "measure_temperature",
+    "thermostat_mode"
+  ],
+  "pair": [
+    {
+      "id": "add_device"
+    }
+  ]
+}
